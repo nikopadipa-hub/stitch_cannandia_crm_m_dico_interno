@@ -1,0 +1,713 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de nueva consulta — Cannandia Clínico</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C87D4B',
+        'success': '#1F6E43',
+        'on-success': '#FFFFFF',
+        'warning': '#A15C07',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#144226',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D5A3C',
+        'light-on-primary-container': '#9ED0AA',
+        'light-secondary': '#8E4E20',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFAB75',
+        'light-on-secondary-container': '#783D10',
+        'light-tertiary': '#5C2B34',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#77414A',
+        'light-on-tertiary-container': '#F9B1BB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F9FAF7',
+        'light-surface-dim': '#D9DAD8',
+        'light-surface-bright': '#F9FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EDEEEB',
+        'light-surface-container-high': '#E7E8E6',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DDE5DB',
+        'light-on-surface-variant': '#414942',
+        'light-outline': '#717971',
+        'light-outline-variant': '#C1C9BF',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#F0F1EE',
+        'light-inverse-primary': '#A1D2AC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A1D2AC',
+        'dark-on-primary': '#07381D',
+        'dark-primary-container': '#2D5A3C',
+        'dark-on-primary-container': '#9ED0AA',
+        'dark-secondary': '#FFB689',
+        'dark-on-secondary': '#512300',
+        'dark-secondary-container': '#713709',
+        'dark-on-secondary-container': '#F4A26D',
+        'dark-tertiary': '#FCB3BD',
+        'dark-on-tertiary': '#50212A',
+        'dark-tertiary-container': '#77414A',
+        'dark-on-tertiary-container': '#F9B1BB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E2E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#282B29',
+        'dark-surface-container-highest': '#333534',
+        'dark-on-surface': '#E2E3E0',
+        'dark-surface-variant': '#414942',
+        'dark-on-surface-variant': '#C1C9BF',
+        'dark-outline': '#8B938A',
+        'dark-outline-variant': '#414942',
+        'dark-inverse-surface': '#E2E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#3B6849',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Contextual Task Flow Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="#directorio" aria-label="Volver al directorio de pacientes" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Cannandia Clínico</span>
+              <span class="text-light-outline-variant" aria-hidden="true">/</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">30 Dic 2026</span>
+            </div>
+            <h1 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+              Registro de nueva consulta
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="btn-save-draft" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Guardar borrador</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="btn-save-consult" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:opacity-90">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg">Guardar consulta</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split Clinical Sheet -->
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Patient Medical Summary & Baseline (4 cols) -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+
+          <!-- Patient Identity & Medical History Card -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-lg shrink-0" aria-hidden="true">
+                  VM
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Valeria Mendoza Ríos</h2>
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Exp. CN-0418 · 42 años · 63 kg</p>
+                </div>
+              </div>
+            </header>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">warning</span>
+                Alergia: AINEs
+              </span>
+              <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">
+                Seguimiento activo
+              </span>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div>
+                <span class="font-label text-label-md text-light-on-surface-variant block" data-design-text-token="label-md">Motivo y diagnóstico base</span>
+                <p class="font-body text-body-md text-light-on-surface text-pretty mt-gutter-xs" data-design-text-token="body-md">
+                  Dolor neuropático lumbar crónico e insomnio de conciliación secundario. Sin antecedentes cardiovasculares.
+                </p>
+              </div>
+              <div>
+                <span class="font-label text-label-md text-light-on-surface-variant block" data-design-text-token="label-md">Medicación concomitante</span>
+                <p class="font-body text-body-md text-light-on-surface mt-gutter-xs" data-design-text-token="body-md">
+                  Pregabalina 75 mg (noche) · En descenso gradual
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Previous Dosage Baseline Card -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Dosis actual</h2>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Desde 09 Dic 2026 (21 días)</p>
+              </div>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+                4:1 CBD:THC
+              </span>
+            </header>
+
+            <div class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Producto</span>
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Aceite Cannandia Balance 4:1</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Mañana (08:00)</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">10 mg CBD · 0.25 ml</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Noche (21:30)</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">20 mg CBD + 5 mg THC · 0.5 ml</span>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tolerancia reportada: Buena</span>
+              <button type="button" id="btn-copy-baseline" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-primary font-label text-label-md hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Copiar al ajuste</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Recent Evolution Timeline -->
+          <section class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md" aria-label="Evolución reciente">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Últimas consultas</h2>
+              <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Tendencia favorable</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-light-outline-variant">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">09 Dic 2026</span>
+                  <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">Dolor 4/10 · Sueño 6.5h</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                  Menor rigidez al despertar; se mantuvo dosis nocturna de 0.5 ml.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">18 Nov 2026</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Dolor 6/10 · Sueño 5.0h</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Inicio de esquema Balance 4:1 tras suspensión parcial de analgésico.
+                </p>
+              </div>
+            </div>
+          </section>
+
+        </aside>
+
+        <!-- Right Column: Active Consultation Form (8 cols) -->
+        <section class="lg:col-span-8 flex flex-col gap-gutter-lg" aria-label="Formulario de consulta actual">
+
+          <!-- Block 1: Symptoms & Medical Evolution -->
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">1. Síntomas y evolución médica</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Marca los síntomas presentes hoy y compara la intensidad frente a la consulta del 09 Dic.
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-md" data-design-text-token="label-md">
+                Consulta #15
+              </span>
+            </header>
+
+            <!-- Symptom Presets (Interactive Chips) -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Síntomas reportados hoy</span>
+              <div class="flex flex-wrap items-center gap-gutter-sm" id="symptom-chips">
+                <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" class="symptom-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-variant text-light-primary border border-light-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span class="material-symbols-outlined text-body-md chip-check" aria-hidden="true">check</span>
+                  <span data-design-text-token="label-md">Dolor neuropático</span>
+                </button>
+
+                <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="symptom-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span class="material-symbols-outlined text-body-md chip-check hidden" aria-hidden="true">check</span>
+                  <span data-design-text-token="label-md">Insomnio de conciliación</span>
+                </button>
+
+                <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" class="symptom-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-variant text-light-primary border border-light-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span class="material-symbols-outlined text-body-md chip-check" aria-hidden="true">check</span>
+                  <span data-design-text-token="label-md">Rigidez matutina</span>
+                </button>
+
+                <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="symptom-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span class="material-symbols-outlined text-body-md chip-check hidden" aria-hidden="true">check</span>
+                  <span data-design-text-token="label-md">Ansiedad leve</span>
+                </button>
+
+                <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="symptom-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span class="material-symbols-outlined text-body-md chip-check hidden" aria-hidden="true">check</span>
+                  <span data-design-text-token="label-md">Fatiga diurna</span>
+                </button>
+
+                <!-- COMPONENT: chip-with-icon -->
+                <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" id="btn-add-symptom" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-md">Agregar síntoma</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Pain Scale & Sleep Metrics Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg pt-gutter-sm">
+              <!-- Pain Intensity Scale -->
+              <div class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Dolor actual (EVA)</span>
+                  <span id="pain-delta-badge" class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">4/10 → 3/10 (-1)</span>
+                </div>
+                <div class="grid grid-cols-11 gap-gutter-xs" role="radiogroup" aria-label="Escala visual análoga de dolor de 0 a 10" id="pain-scale">
+                  <button type="button" data-val="0" class="pain-btn h-9 rounded-sm font-mono text-mono-sm tabular-nums bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant">0</button>
+                  <button type="button" data-val="1" class="pain-btn h-9 rounded-sm font-mono text-mono-sm tabular-nums bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant">1</button>
+                  <button type="button" data-val="2" class="pain-btn h-9 rounded-sm font-mono text-mono-sm tabular-nums bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant">2</button>
+                  <button type="button" data-val="3" class="pain-btn h-9 rounded-sm font-mono text-mono-sm tabular-nums bg-light-primary border border-light-primary text-light-on-primary">3</button>
+                  <button type="button" data-val="4" class="pain-btn h-9 rounded-sm font-mono text-mono-sm tabular-nums bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant">4</button>
+                  <button type="button" data-val="5" class="pain-btn h-9 rounded-sm font-mono text-mono-sm tabular-nums bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant">5</button>
+                  <button type="button" data-val="6" class="pain-btn h-9 rounded-sm font-mono text-mono-sm tabular-nums bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant">6</button>
+                  <button type="button" data-val="7" class="pain-btn h-9 rounded-sm font-mono text-mono-sm tabular-nums bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant">7</button>
+                  <button type="button" data-val="8" class="pain-btn h-9 rounded-sm font-mono text-mono-sm tabular-nums bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant">8</button>
+                  <button type="button" data-val="9" class="pain-btn h-9 rounded-sm font-mono text-mono-sm tabular-nums bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant">9</button>
+                  <button type="button" data-val="10" class="pain-btn h-9 rounded-sm font-mono text-mono-sm tabular-nums bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant">10</button>
+                </div>
+                <div class="flex justify-between font-label text-label-md text-light-on-surface-variant">
+                  <span data-design-text-token="label-md">Sin dolor</span>
+                  <span data-design-text-token="label-md">Dolor severo</span>
+                </div>
+              </div>
+
+              <!-- Sleep & Side Effects -->
+              <div class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <label for="sleep-hours" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Calidad de sueño promedio</label>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Previo: 6.5 h</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <input id="sleep-hours" type="number" step="0.5" min="0" max="14" value="7.0" class="w-24 rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">horas continuas / noche</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface-variant mr-gutter-xs" data-design-text-token="label-md">Efectos secundarios:</span>
+                  <button type="button" aria-pressed="true" class="side-effect-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Ninguno</span>
+                  </button>
+                  <button type="button" aria-pressed="false" class="side-effect-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-md">Boca seca</span>
+                  </button>
+                  <button type="button" aria-pressed="false" class="side-effect-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-variant">
+                    <span data-design-text-token="label-md">Somnolencia</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Block 2: Dosage Adjustment (Quick Preset + Custom) -->
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">2. Ajuste de dosis terapéutica</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Elige una pauta rápida o personaliza los miligramos exactos por toma.
+                </p>
+              </div>
+            </header>
+
+            <!-- Dosage Strategy Presets -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md" id="dosage-presets">
+              <button type="button" data-preset="maintain" aria-pressed="false" class="preset-card text-left rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Mantener dosis</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10 mg AM · 20 mg PM</span>
+              </button>
+
+              <button type="button" data-preset="step-up" aria-pressed="false" class="preset-card text-left rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Subir noche +25%</span>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">10 mg AM · 25 mg PM</span>
+              </button>
+
+              <button type="button" data-preset="custom" aria-pressed="true" class="preset-card text-left rounded-md border-2 border-light-primary bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <div class="flex items-center justify-between w-full">
+                  <span class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Ajuste personalizado</span>
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">tune</span>
+                </div>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Editar producto y mg</span>
+              </button>
+            </div>
+
+            <!-- Custom Dosage Fields (Expandable / Active) -->
+            <div id="custom-dosage-panel" class="rounded-md bg-light-surface-container-low p-gutter-lg border border-light-outline-variant flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Extracto / Producto Cannandia</span>
+                  <select id="product-select" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="balance-4-1" selected>Aceite Cannandia Balance 4:1 (CBD/THC)</option>
+                    <option value="cbd-puro-1500">Gotas CBD Puro 1500 mg (Sin THC)</option>
+                    <option value="nocturno-2-1">Fórmula Nocturna 2:1 (Alta relajación)</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Vía de administración</span>
+                  <select id="route-select" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                    <option value="sublingual" selected>Sublingual (mantener 60 seg)</option>
+                    <option value="topica">Tópica localizada</option>
+                    <option value="capsula">Cápsula oral</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Dosis mañana (CBD mg)</span>
+                  <input id="dose-am" type="number" value="10" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Equivale a 0.25 ml</span>
+                </label>
+
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Dosis noche (CBD mg)</span>
+                  <input id="dose-pm" type="number" value="22" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Previo: 20 mg (+10%)</span>
+                </label>
+
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Tope THC noche (mg)</span>
+                  <input id="dose-thc" type="number" step="0.5" value="5.5" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">45 min antes de dormir</span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <!-- Block 3: Clinical Notes & Next Follow-up -->
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-light-outline-variant">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">3. Notas clínicas y próximo control</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Registra indicaciones específicas, cambios en medicación concomitante y fecha de revisión.
+              </p>
+            </header>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Observaciones médicas de la sesión</span>
+              <textarea rows="4" placeholder="Ej. Paciente refiere mejoría en descanso nocturno sin somnolencia residual..." class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">Paciente refiere descenso del dolor lumbar (3/10) y sueño continuo de 7 horas. Se incrementa levemente dosis nocturna a 22 mg CBD / 5.5 mg THC para evaluar reducción adicional de pregabalina en el próximo control.</textarea>
+            </label>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-label text-label-lg text-light-on-surface mr-gutter-xs" data-design-text-token="label-lg">Próximo seguimiento:</span>
+                <button type="button" data-days="14" aria-pressed="false" class="followup-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">En 14 días</span>
+                </button>
+                <button type="button" data-days="21" aria-pressed="true" class="followup-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-md transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">En 21 días (20 Ene 2027)</span>
+                </button>
+                <button type="button" data-days="30" aria-pressed="false" class="followup-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">En 30 días</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">notifications_active</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Recordatorio de contacto cada 10 días</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                    1ª dosis registrada: 09 Dic 2026 · Próximo aviso: 08 Ene 2027 (Día 30)
+                  </span>
+                </div>
+              </div>
+              <button type="button" id="btn-toggle-10d" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary border border-light-primary font-label text-label-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                <span data-design-text-token="label-md">Activo</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Confirmation Toast (hidden by default) -->
+          <div id="save-toast" role="status" hidden class="rounded-lg bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+              <span id="save-toast-text" class="font-label text-label-lg" data-design-text-token="label-lg">Consulta #15 guardada en la historia médica de Valeria Mendoza Ríos.</span>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Toggle symptom chips
+      document.querySelectorAll('.symptom-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pressed = btn.getAttribute('aria-pressed') === 'true';
+          var next = !pressed;
+          btn.setAttribute('aria-pressed', String(next));
+          var icon = btn.querySelector('.chip-check');
+          if (next) {
+            btn.classList.remove('bg-light-surface-container-lowest', 'border-light-outline-variant', 'text-light-on-surface');
+            btn.classList.add('bg-light-surface-variant', 'border-light-primary', 'text-light-primary');
+            if (icon) icon.classList.remove('hidden');
+          } else {
+            btn.classList.remove('bg-light-surface-variant', 'border-light-primary', 'text-light-primary');
+            btn.classList.add('bg-light-surface-container-lowest', 'border-light-outline-variant', 'text-light-on-surface');
+            if (icon) icon.classList.add('hidden');
+          }
+        });
+      });
+
+      // Pain scale radio buttons
+      var painBadge = document.getElementById('pain-delta-badge');
+      document.querySelectorAll('.pain-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = parseInt(btn.getAttribute('data-val'), 10);
+          document.querySelectorAll('.pain-btn').forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'border-light-primary', 'text-light-on-primary');
+            b.classList.add('bg-light-surface-container-lowest', 'border-light-outline-variant', 'text-light-on-surface');
+          });
+          btn.classList.remove('bg-light-surface-container-lowest', 'border-light-outline-variant', 'text-light-on-surface');
+          btn.classList.add('bg-light-primary', 'border-light-primary', 'text-light-on-primary');
+          var diff = val - 4;
+          var sign = diff > 0 ? '+' : '';
+          painBadge.textContent = '4/10 → ' + val + '/10 (' + sign + diff + ')';
+        });
+      });
+
+      // Side effect chips
+      document.querySelectorAll('.side-effect-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pressed = btn.getAttribute('aria-pressed') === 'true';
+          var next = !pressed;
+          btn.setAttribute('aria-pressed', String(next));
+          if (next) {
+            btn.classList.remove('bg-light-surface-container-lowest', 'border-light-outline-variant', 'text-light-on-surface');
+            btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          } else {
+            btn.classList.remove('bg-light-primary', 'text-light-on-primary');
+            btn.classList.add('bg-light-surface-container-lowest', 'border-light-outline-variant', 'text-light-on-surface');
+          }
+        });
+      });
+
+      // Dosage preset cards
+      var doseAm = document.getElementById('dose-am');
+      var dosePm = document.getElementById('dose-pm');
+      var doseThc = document.getElementById('dose-thc');
+      var customPanel = document.getElementById('custom-dosage-panel');
+
+      document.querySelectorAll('.preset-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var preset = card.getAttribute('data-preset');
+          document.querySelectorAll('.preset-card').forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-container-low');
+            c.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+          });
+          card.setAttribute('aria-pressed', 'true');
+          card.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+          card.classList.add('border-2', 'border-light-primary', 'bg-light-surface-container-low');
+
+          if (preset === 'maintain') {
+            doseAm.value = '10';
+            dosePm.value = '20';
+            doseThc.value = '5.0';
+          } else if (preset === 'step-up') {
+            doseAm.value = '10';
+            dosePm.value = '25';
+            doseThc.value = '6.25';
+          }
+          customPanel.hidden = false;
+        });
+      });
+
+      // Copy baseline button
+      var btnCopy = document.getElementById('btn-copy-baseline');
+      if (btnCopy) {
+        btnCopy.addEventListener('click', function () {
+          doseAm.value = '10';
+          dosePm.value = '20';
+          doseThc.value = '5.0';
+        });
+      }
+
+      // Follow-up chips
+      document.querySelectorAll('.followup-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.followup-chip').forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('bg-light-primary', 'border-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-container-lowest', 'border-light-outline-variant', 'text-light-on-surface');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.classList.remove('bg-light-surface-container-lowest', 'border-light-outline-variant', 'text-light-on-surface');
+          chip.classList.add('bg-light-primary', 'border-light-primary', 'text-light-on-primary');
+        });
+      });
+
+      // Save feedback
+      var toast = document.getElementById('save-toast');
+      var toastText = document.getElementById('save-toast-text');
+      document.getElementById('btn-save-consult').addEventListener('click', function () {
+        toastText.textContent = 'Consulta #15 guardada en la historia médica de Valeria Mendoza Ríos.';
+        toast.hidden = false;
+      });
+      document.getElementById('btn-save-draft').addEventListener('click', function () {
+        toastText.textContent = 'Borrador guardado localmente para Valeria Mendoza Ríos.';
+        toast.hidden = false;
+      });
+      var btn10d = document.getElementById('btn-toggle-10d');
+      if (btn10d) {
+        btn10d.addEventListener('click', function () {
+          var active = btn10d.getAttribute('aria-pressed') === 'true';
+          var next = !active;
+          btn10d.setAttribute('aria-pressed', String(next));
+          var icon = btn10d.querySelector('.material-symbols-outlined');
+          var label = btn10d.querySelector('span[data-design-text-token]');
+          if (next) {
+            btn10d.classList.remove('bg-light-surface-container-lowest', 'border-light-outline-variant', 'text-light-on-surface-variant');
+            btn10d.classList.add('bg-light-surface-variant', 'border-light-primary', 'text-light-primary');
+            if (icon) icon.textContent = 'check';
+            if (label) label.textContent = 'Activo';
+          } else {
+            btn10d.classList.remove('bg-light-surface-variant', 'border-light-primary', 'text-light-primary');
+            btn10d.classList.add('bg-light-surface-container-lowest', 'border-light-outline-variant', 'text-light-on-surface-variant');
+            if (icon) icon.textContent = 'notifications_off';
+            if (label) label.textContent = 'Pausado';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

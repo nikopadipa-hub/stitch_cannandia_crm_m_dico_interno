@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de nuevo paciente — Cannandia Clínico</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C87D4B',
+        'success': '#1F6E43',
+        'on-success': '#FFFFFF',
+        'warning': '#A15C07',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#144226',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D5A3C',
+        'light-on-primary-container': '#9ED0AA',
+        'light-secondary': '#8E4E20',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFAB75',
+        'light-on-secondary-container': '#783D10',
+        'light-tertiary': '#5C2B34',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#77414A',
+        'light-on-tertiary-container': '#F9B1BB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F9FAF7',
+        'light-surface-dim': '#D9DAD8',
+        'light-surface-bright': '#F9FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EDEEEB',
+        'light-surface-container-high': '#E7E8E6',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DDE5DB',
+        'light-on-surface-variant': '#414942',
+        'light-outline': '#717971',
+        'light-outline-variant': '#C1C9BF',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#F0F1EE',
+        'light-inverse-primary': '#A1D2AC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A1D2AC',
+        'dark-on-primary': '#07381D',
+        'dark-primary-container': '#2D5A3C',
+        'dark-on-primary-container': '#9ED0AA',
+        'dark-secondary': '#FFB689',
+        'dark-on-secondary': '#512300',
+        'dark-secondary-container': '#713709',
+        'dark-on-secondary-container': '#F4A26D',
+        'dark-tertiary': '#FCB3BD',
+        'dark-on-tertiary': '#50212A',
+        'dark-tertiary-container': '#77414A',
+        'dark-on-tertiary-container': '#F9B1BB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E2E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#282B29',
+        'dark-surface-container-highest': '#333534',
+        'dark-on-surface': '#E2E3E0',
+        'dark-surface-variant': '#414942',
+        'dark-on-surface-variant': '#C1C9BF',
+        'dark-outline': '#8B938A',
+        'dark-outline-variant': '#414942',
+        'dark-inverse-surface': '#E2E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#3B6849',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Contextual Task Flow Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="#directorio" aria-label="Volver al directorio de clientes" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Cannandia Clínico</span>
+              <span class="text-light-outline-variant" aria-hidden="true">/</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Nuevo expediente CN-0452</span>
+            </div>
+            <h1 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+              Registro de nuevo paciente
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="btn-draft-patient" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Guardar borrador</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="btn-create-patient" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">Crear expediente</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Focused Single-Column Form -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Section 1: Identification & Contact -->
+      <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <header class="pb-gutter-md border-b border-light-outline-variant flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">1. Datos de identificación y contacto</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Información básica para abrir el expediente y programar los avisos de seguimiento.
+          </p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+          <label class="md:col-span-6 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nombre completo</span>
+            <input type="text" placeholder="Ej. Elena Ríos Castellanos" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label class="md:col-span-3 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Edad</span>
+            <input type="number" placeholder="Ej. 38" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label class="md:col-span-3 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Peso (kg)</span>
+            <input type="number" placeholder="Ej. 68" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label class="md:col-span-6 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Teléfono / WhatsApp (para seguimiento)</span>
+            <input type="tel" placeholder="+52 55 0000 0000" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label class="md:col-span-6 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Correo electrónico (opcional)</span>
+            <input type="email" placeholder="paciente@correo.com" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+        </div>
+      </article>
+
+      <!-- Section 2: Initial Medical History -->
+      <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <header class="pb-gutter-md border-b border-light-outline-variant flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">2. Historia médica inicial</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Selecciona el motivo principal, alergias y medicación actual para evitar interacciones.
+          </p>
+        </header>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Motivo principal de consulta</span>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" aria-pressed="true" class="toggle-chip px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-variant text-light-primary border border-light-primary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Dolor crónico</span>
+            </button>
+            <button type="button" aria-pressed="false" class="toggle-chip px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Insomnio</span>
+            </button>
+            <button type="button" aria-pressed="false" class="toggle-chip px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Ansiedad</span>
+            </button>
+            <button type="button" aria-pressed="false" class="toggle-chip px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Migraña</span>
+            </button>
+            <button type="button" aria-pressed="false" class="toggle-chip px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Artritis</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Alergias o contraindicaciones</span>
+            <input type="text" placeholder="Ej. AINEs, penicilina o ninguna conocida" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Medicación concomitante</span>
+            <input type="text" placeholder="Ej. Pregabalina 75 mg, losartán 50 mg..." class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Antecedentes clínicos relevantes</span>
+          <textarea rows="3" placeholder="Describe evolución previa, cirugías o condiciones cardiovasculares/hepáticas..." class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></textarea>
+        </label>
+      </article>
+
+      <!-- Section 3: First Dose & 10-Day Contact Cycle -->
+      <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <header class="pb-gutter-md border-b border-light-outline-variant flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">3. Primera dosis y ciclo de contacto</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Define el producto inicial y la fecha de la 1ª dosis para activar el recordatorio cada 10 días.
+          </p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Producto inicial Cannandia</span>
+            <select class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              <option selected>Aceite Cannandia Balance 4:1</option>
+              <option>Gotas CBD Puro 1500 mg</option>
+              <option>Fórmula Nocturna 2:1</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Dosis inicial sugerida</span>
+            <input type="text" value="10 mg AM · 15 mg PM" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Fecha de 1ª dosis</span>
+            <input id="first-dose-date" type="date" value="2026-12-30" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+        </div>
+
+        <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">notifications_active</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Recordatorio automático cada 10 días</span>
+              <span id="cycle-preview" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                1er contacto: 09 Ene 2027 (Día 10) · 2º contacto: 19 Ene 2027 (Día 20)
+              </span>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+            Activo
+          </span>
+        </div>
+      </article>
+
+      <!-- Confirmation Toast -->
+      <div id="patient-toast" role="status" hidden class="rounded-lg bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center gap-gutter-sm shadow-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+        <span id="patient-toast-text" class="font-label text-label-lg" data-design-text-token="label-lg">Expediente CN-0452 creado con recordatorio cada 10 días activo.</span>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.toggle-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var active = chip.getAttribute('aria-pressed') === 'true';
+          var next = !active;
+          chip.setAttribute('aria-pressed', String(next));
+          if (next) {
+            chip.classList.remove('bg-light-surface-container-lowest', 'border-light-outline-variant', 'text-light-on-surface');
+            chip.classList.add('bg-light-surface-variant', 'border-light-primary', 'text-light-primary');
+          } else {
+            chip.classList.remove('bg-light-surface-variant', 'border-light-primary', 'text-light-primary');
+            chip.classList.add('bg-light-surface-container-lowest', 'border-light-outline-variant', 'text-light-on-surface');
+          }
+        });
+      });
+
+      var toast = document.getElementById('patient-toast');
+      var toastText = document.getElementById('patient-toast-text');
+      document.getElementById('btn-create-patient').addEventListener('click', function () {
+        toastText.textContent = 'Expediente CN-0452 creado con recordatorio cada 10 días activo.';
+        toast.hidden = false;
+      });
+      document.getElementById('btn-draft-patient').addEventListener('click', function () {
+        toastText.textContent = 'Borrador de expediente CN-0452 guardado.';
+        toast.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>
