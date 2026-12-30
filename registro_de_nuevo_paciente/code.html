@@ -470,11 +470,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       window.__cannandiaGo = function (folder, file, query) {
         var q = query ? ('?' + query.replace(/^\?/, '')) : '';
+        var exportMap = {
+          'panel-seguimiento': 'panel_de_seguimiento_y_pr_ximas_citas',
+          'directorio-clientes': 'directorio_de_clientes',
+          'ficha-medica': 'ficha_e_historia_m_dica',
+          'registro-consulta': 'registro_de_nueva_consulta',
+          'registro-paciente': 'registro_de_nuevo_paciente',
+          'catalogo-terapeutico': 'cat_logo_terap_utico_cannandia'
+        };
+        var expDir = exportMap[folder];
         var isHttp = window.location.protocol.indexOf('http') === 0;
         var inScreens = window.location.pathname.indexOf('/screens/') !== -1;
-        var candidates = inScreens
-          ? ['../' + folder + '/' + file, './' + file, './' + folder + '/' + file]
-          : ['./screens/' + folder + '/' + file, './' + file, './' + folder + '/' + file, '../' + folder + '/' + file];
+        var candidates = [];
+        if (inScreens) {
+          candidates.push('../' + folder + '/' + file);
+        }
+        if (expDir) {
+          candidates.push('../' + expDir + '/code.html');
+          candidates.push('./' + expDir + '/code.html');
+        }
+        candidates.push('./screens/' + folder + '/' + file, '../' + folder + '/' + file, './' + file);
         if (!isHttp) { window.location.href = candidates[0] + q; return; }
         (function tryNext(i) {
           if (i >= candidates.length) { window.location.href = candidates[0] + q; return; }
