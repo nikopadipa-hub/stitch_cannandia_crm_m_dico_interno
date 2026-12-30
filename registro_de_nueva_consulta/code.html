@@ -174,7 +174,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
-          <a href="#directorio" aria-label="Volver al directorio de pacientes" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <a href="../directorio-clientes/DirectorioClientes.html" aria-label="Volver al directorio de pacientes" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
           </a>
           <div class="flex flex-col">
@@ -517,7 +517,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Observaciones médicas de la sesión</span>
-              <textarea rows="4" placeholder="Ej. Paciente refiere mejoría en descanso nocturno sin somnolencia residual..." class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">Paciente refiere descenso del dolor lumbar (3/10) y sueño continuo de 7 horas. Se incrementa levemente dosis nocturna a 22 mg CBD / 5.5 mg THC para evaluar reducción adicional de pregabalina en el próximo control.</textarea>
+              <textarea id="consult-notes" rows="4" placeholder="Ej. Paciente refiere mejoría en descanso nocturno sin somnolencia residual..." class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">Paciente refiere descenso del dolor lumbar (3/10) y sueño continuo de 7 horas. Se incrementa levemente dosis nocturna a 22 mg CBD / 5.5 mg THC para evaluar reducción adicional de pregabalina en el próximo control.</textarea>
             </label>
 
             <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
@@ -552,11 +552,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </article>
 
-          <!-- Confirmation Toast (hidden by default) -->
-          <div id="save-toast" role="status" hidden class="rounded-lg bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+          <!-- Confirmation Toast (fixed so always visible) -->
+          <div id="save-toast" role="status" hidden class="fixed top-20 right-6 z-50 max-w-md rounded-lg bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md shadow-md">
             <div class="flex items-center gap-gutter-sm">
               <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
-              <span id="save-toast-text" class="font-label text-label-lg" data-design-text-token="label-lg">Consulta #15 guardada en la historia médica de Valeria Mendoza Ríos.</span>
+              <span id="save-toast-text" class="font-label text-label-lg" data-design-text-token="label-lg">Consulta guardada en la historia médica.</span>
             </div>
           </div>
 
@@ -674,16 +674,73 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      // Save feedback
+      // Save feedback & localStorage persistence
       var toast = document.getElementById('save-toast');
       var toastText = document.getElementById('save-toast-text');
+      var urlParams = new URLSearchParams(window.location.search);
+      var currentExp = urlParams.get('exp') || 'CN-0418';
+      var currentPatientName = 'Valeria Mendoza Ríos';
+
+      try {
+        var savedPatients = JSON.parse(localStorage.getItem('cannandia_patients') || '[]');
+        var matched = savedPatients.find(function (p) { return p.exp === currentExp; });
+        if (matched && matched.name) {
+          currentPatientName = matched.name;
+          var nameHeading = document.querySelector('aside h2');
+          if (nameHeading) nameHeading.textContent = matched.name;
+        }
+      } catch (e) {}
+
+      function showConsultToast(msg) {
+        toastText.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(window.__consultToastTimer);
+        window.__consultToastTimer = setTimeout(function () { toast.hidden = true; }, 4000);
+      }
+
       document.getElementById('btn-save-consult').addEventListener('click', function () {
-        toastText.textContent = 'Consulta #15 guardada en la historia médica de Valeria Mendoza Ríos.';
-        toast.hidden = false;
+        var symptoms = [];
+        document.querySelectorAll('.symptom-chip[aria-pressed="true"]').forEach(function (c) {
+          symptoms.push(c.textContent.trim());
+        });
+        var activePainBtn = document.querySelector('.pain-btn.bg-light-primary');
+        var painVal = activePainBtn ? activePainBtn.getAttribute('data-val') : '3';
+        var sleepVal = document.getElementById('sleep-hours') ? document.getElementById('sleep-hours').value : '7.0';
+        var notesVal = document.getElementById('consult-notes') ? document.getElementById('consult-notes').value.trim() : '';
+        var followupBtn = document.querySelector('.followup-chip[aria-pressed="true"]');
+        var followupDays = followupBtn ? followupBtn.getAttribute('data-days') : '21';
+
+        var entry = {
+          id: 'CONS-' + Date.now(),
+          exp: currentExp,
+          patientName: currentPatientName,
+          date: '30 Dic 2026',
+          symptoms: symptoms,
+          pain: painVal,
+          sleep: sleepVal,
+          doseAm: doseAm ? doseAm.value : '10',
+          dosePm: dosePm ? dosePm.value : '20',
+          doseThc: doseThc ? doseThc.value : '5.0',
+          notes: notesVal,
+          followupDays: followupDays,
+          reminder10d: btn10d ? btn10d.getAttribute('aria-pressed') === 'true' : true,
+          createdAt: new Date().toISOString()
+        };
+
+        try {
+          var list = JSON.parse(localStorage.getItem('cannandia_consultations') || '[]');
+          list.unshift(entry);
+          localStorage.setItem('cannandia_consultations', JSON.stringify(list));
+        } catch (e) {}
+
+        showConsultToast('Consulta guardada en la historia médica de ' + currentPatientName + '.');
+        setTimeout(function () {
+          window.location.href = '../ficha-medica/FichaHistoriaMedica.html?exp=' + encodeURIComponent(currentExp);
+        }, 1100);
       });
+
       document.getElementById('btn-save-draft').addEventListener('click', function () {
-        toastText.textContent = 'Borrador guardado localmente para Valeria Mendoza Ríos.';
-        toast.hidden = false;
+        showConsultToast('Borrador guardado localmente para ' + currentPatientName + '.');
       });
       var btn10d = document.getElementById('btn-toggle-10d');
       if (btn10d) {

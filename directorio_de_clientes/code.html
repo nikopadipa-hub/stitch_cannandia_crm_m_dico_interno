@@ -182,16 +182,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xs">
-            <a href="#panel" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            <a href="../panel-seguimiento/PanelSeguimientoCitas.html" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
               Seguimiento
             </a>
-            <a href="#clientes" aria-current="page" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-lg" data-design-text-token="label-lg">
+            <a href="../directorio-clientes/DirectorioClientes.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-lg" data-design-text-token="label-lg">
               Clientes
             </a>
-            <a href="#consultas" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            <a href="../registro-consulta/RegistroNuevaConsulta.html" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
               Consultas
             </a>
-            <a href="#catalogo" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            <a href="../catalogo-terapeutico/CatalogoTerapeutico.html" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
               Catálogo
             </a>
           </nav>
@@ -208,7 +208,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </label>
 
           <!-- COMPONENT: button-with-icon -->
-          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="window.location.href=&#39;../registro-consulta/RegistroNuevaConsulta.html&#39;" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
             <span data-design-text-token="label-lg">Nueva consulta</span>
           </button>
@@ -230,7 +230,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex items-center gap-gutter-sm">
           <!-- COMPONENT: button-secondary -->
-          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="window.location.href=&#39;../registro-paciente/RegistroNuevoPaciente.html&#39;" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
             <span data-design-text-token="label-lg">Registrar paciente</span>
           </button>
@@ -536,6 +536,47 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
+      var tbody = document.querySelector('tbody');
+      try {
+        var saved = JSON.parse(localStorage.getItem('cannandia_patients') || '[]');
+        if (tbody && saved.length > 0) {
+          saved.slice().reverse().forEach(function (p) {
+            var initials = (p.name || 'NP').split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('');
+            var reason = (p.reasons && p.reasons.length > 0) ? p.reasons[0] : 'Seguimiento inicial';
+            var tr = document.createElement('tr');
+            tr.className = 'dir-row hover:bg-light-surface-container-low transition-colors duration-state-change';
+            tr.setAttribute('data-category', 'stable');
+            tr.innerHTML =
+              '<td class="py-gutter-md px-gutter-lg"><div class="flex items-center gap-gutter-md">' +
+              '<div class="w-10 h-10 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-title-md shrink-0">' + initials + '</div>' +
+              '<div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface">' + (p.name || '') + '</span>' +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + (p.exp || 'CN-0452') + (p.phone ? ' · ' + p.phone : '') + '</span></div></div></td>' +
+              '<td class="py-gutter-md px-gutter-md font-body text-body-md text-light-on-surface">' + reason + '</td>' +
+              '<td class="py-gutter-md px-gutter-md"><div class="flex flex-col"><span class="font-label text-label-md text-light-on-surface">' + (p.product || 'Aceite Cannandia') + '</span>' +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + (p.dose || '10 mg AM · 15 mg PM') + '</span></div></td>' +
+              '<td class="py-gutter-md px-gutter-md"><div class="flex flex-col"><span class="font-mono text-mono-sm text-light-on-surface tabular-nums">Ciclo 10 días activo</span>' +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1ª dosis: ' + (p.firstDoseDate || '30 Dic') + '</span></div></td>' +
+              '<td class="py-gutter-md px-gutter-md"><span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-md">Nuevo expediente</span></td>' +
+              '<td class="py-gutter-md px-gutter-lg text-right"><button type="button" data-exp="' + (p.exp || 'CN-0452') + '" class="view-ficha-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-variant transition-colors duration-state-change"><span>Ver ficha</span></button></td>';
+            tbody.insertBefore(tr, tbody.firstChild);
+          });
+        }
+      } catch (e) {}
+
+      document.querySelectorAll('tbody button').forEach(function (btn) {
+        if (btn.textContent.indexOf('Ver ficha') !== -1) {
+          btn.addEventListener('click', function () {
+            var exp = btn.getAttribute('data-exp');
+            if (!exp) {
+              var row = btn.closest('tr');
+              var match = row ? row.textContent.match(/CN-\d+/) : null;
+              exp = match ? match[0] : 'CN-0418';
+            }
+            window.location.href = '../ficha-medica/FichaHistoriaMedica.html?exp=' + encodeURIComponent(exp);
+          });
+        }
+      });
+
       var chips = document.querySelectorAll('.dir-filter-chip');
       var rows = document.querySelectorAll('.dir-row');
       var searchInput = document.getElementById('directory-search');

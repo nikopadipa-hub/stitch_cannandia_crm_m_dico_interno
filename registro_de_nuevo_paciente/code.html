@@ -174,7 +174,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
-          <a href="#directorio" aria-label="Volver al directorio de clientes" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <a href="../directorio-clientes/DirectorioClientes.html" aria-label="Volver al directorio de clientes" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
           </a>
           <div class="flex flex-col">
@@ -219,27 +219,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
           <label class="md:col-span-6 flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nombre completo</span>
-            <input type="text" placeholder="Ej. Elena Ríos Castellanos" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <input id="patient-name" type="text" placeholder="Ej. Elena Ríos Castellanos" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
           </label>
 
           <label class="md:col-span-3 flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Edad</span>
-            <input type="number" placeholder="Ej. 38" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <input id="patient-age" type="number" placeholder="Ej. 38" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
           </label>
 
           <label class="md:col-span-3 flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Peso (kg)</span>
-            <input type="number" placeholder="Ej. 68" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <input id="patient-weight" type="number" placeholder="Ej. 68" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
           </label>
 
           <label class="md:col-span-6 flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Teléfono / WhatsApp (para seguimiento)</span>
-            <input type="tel" placeholder="+52 55 0000 0000" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <input id="patient-phone" type="tel" placeholder="+52 55 0000 0000" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
           </label>
 
           <label class="md:col-span-6 flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Correo electrónico (opcional)</span>
-            <input type="email" placeholder="paciente@correo.com" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <input id="patient-email" type="email" placeholder="paciente@correo.com" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
           </label>
         </div>
       </article>
@@ -277,18 +277,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
           <label class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Alergias o contraindicaciones</span>
-            <input type="text" placeholder="Ej. AINEs, penicilina o ninguna conocida" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <input id="patient-allergies" type="text" placeholder="Ej. AINEs, penicilina o ninguna conocida" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
           </label>
 
           <label class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Medicación concomitante</span>
-            <input type="text" placeholder="Ej. Pregabalina 75 mg, losartán 50 mg..." class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <input id="patient-meds" type="text" placeholder="Ej. Pregabalina 75 mg, losartán 50 mg..." class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
           </label>
         </div>
 
         <label class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Antecedentes clínicos relevantes</span>
-          <textarea rows="3" placeholder="Describe evolución previa, cirugías o condiciones cardiovasculares/hepáticas..." class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></textarea>
+          <textarea id="patient-history" rows="3" placeholder="Describe evolución previa, cirugías o condiciones cardiovasculares/hepáticas..." class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></textarea>
         </label>
       </article>
 
@@ -304,7 +304,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
           <label class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Producto inicial Cannandia</span>
-            <select class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <select id="patient-product" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
               <option selected>Aceite Cannandia Balance 4:1</option>
               <option>Gotas CBD Puro 1500 mg</option>
               <option>Fórmula Nocturna 2:1</option>
@@ -313,7 +313,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <label class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Dosis inicial sugerida</span>
-            <input type="text" value="10 mg AM · 15 mg PM" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <input id="patient-dose" type="text" value="10 mg AM · 15 mg PM" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
           </label>
 
           <label class="flex flex-col gap-gutter-xs">
@@ -339,10 +339,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </article>
 
-      <!-- Confirmation Toast -->
-      <div id="patient-toast" role="status" hidden class="rounded-lg bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center gap-gutter-sm shadow-sm">
+      <!-- Confirmation Toast (fixed so always visible) -->
+      <div id="patient-toast" role="status" hidden class="fixed top-20 right-6 z-50 max-w-md rounded-lg bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center gap-gutter-sm shadow-md">
         <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
-        <span id="patient-toast-text" class="font-label text-label-lg" data-design-text-token="label-lg">Expediente CN-0452 creado con recordatorio cada 10 días activo.</span>
+        <span id="patient-toast-text" class="font-label text-label-lg" data-design-text-token="label-lg">Expediente creado con recordatorio cada 10 días activo.</span>
       </div>
 
     </main>
@@ -350,6 +350,49 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
+      var STORAGE_PATIENTS = 'cannandia_patients';
+      var STORAGE_DRAFT = 'cannandia_patient_draft';
+
+      function getPatients() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_PATIENTS) || '[]'); } catch (e) { return []; }
+      }
+
+      function nextExpCode(list) {
+        var base = 452 + list.length;
+        return 'CN-' + String(base).padStart(4, '0');
+      }
+
+      function formatSpanishDate(isoStr) {
+        if (!isoStr) return '—';
+        var parts = isoStr.split('-');
+        if (parts.length !== 3) return isoStr;
+        var months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+        var d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+        return String(d.getDate()).padStart(2, '0') + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+      }
+
+      function addDaysIso(isoStr, days) {
+        var parts = isoStr.split('-');
+        var d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+        d.setDate(d.getDate() + days);
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return d.getFullYear() + '-' + m + '-' + day;
+      }
+
+      var firstDoseInput = document.getElementById('first-dose-date');
+      var cyclePreview = document.getElementById('cycle-preview');
+      function updateCyclePreview() {
+        if (!firstDoseInput || !cyclePreview || !firstDoseInput.value) return;
+        var d10 = formatSpanishDate(addDaysIso(firstDoseInput.value, 10));
+        var d20 = formatSpanishDate(addDaysIso(firstDoseInput.value, 20));
+        cyclePreview.textContent = '1er contacto: ' + d10 + ' (Día 10) · 2º contacto: ' + d20 + ' (Día 20)';
+      }
+      if (firstDoseInput) {
+        firstDoseInput.addEventListener('change', updateCyclePreview);
+        updateCyclePreview();
+      }
+
       document.querySelectorAll('.toggle-chip').forEach(function (chip) {
         chip.addEventListener('click', function () {
           var active = chip.getAttribute('aria-pressed') === 'true';
@@ -367,13 +410,62 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       var toast = document.getElementById('patient-toast');
       var toastText = document.getElementById('patient-toast-text');
+      function showToast(msg, isError) {
+        toastText.textContent = msg;
+        toast.classList.toggle('bg-light-error', !!isError);
+        toast.classList.toggle('bg-light-primary', !isError);
+        toast.hidden = false;
+        clearTimeout(window.__patientToastTimer);
+        window.__patientToastTimer = setTimeout(function () { toast.hidden = true; }, 4000);
+      }
+
+      function collectForm() {
+        var reasons = [];
+        document.querySelectorAll('.toggle-chip[aria-pressed="true"]').forEach(function (c) {
+          reasons.push(c.textContent.trim());
+        });
+        return {
+          name: (document.getElementById('patient-name').value || '').trim(),
+          age: (document.getElementById('patient-age').value || '').trim(),
+          weight: (document.getElementById('patient-weight').value || '').trim(),
+          phone: (document.getElementById('patient-phone').value || '').trim(),
+          email: (document.getElementById('patient-email').value || '').trim(),
+          reasons: reasons,
+          allergies: (document.getElementById('patient-allergies').value || '').trim() || 'Ninguna conocida',
+          meds: (document.getElementById('patient-meds').value || '').trim(),
+          history: (document.getElementById('patient-history').value || '').trim(),
+          product: document.getElementById('patient-product').value,
+          dose: (document.getElementById('patient-dose').value || '').trim(),
+          firstDoseDate: document.getElementById('first-dose-date').value || '2026-12-30'
+        };
+      }
+
       document.getElementById('btn-create-patient').addEventListener('click', function () {
-        toastText.textContent = 'Expediente CN-0452 creado con recordatorio cada 10 días activo.';
-        toast.hidden = false;
+        var nameInput = document.getElementById('patient-name');
+        var data = collectForm();
+        if (!data.name) {
+          nameInput.classList.add('border-light-error');
+          nameInput.focus();
+          showToast('Escribe el nombre completo del paciente para crear el expediente.', true);
+          return;
+        }
+        nameInput.classList.remove('border-light-error');
+        var list = getPatients();
+        data.exp = nextExpCode(list);
+        data.createdAt = new Date().toISOString();
+        list.unshift(data);
+        localStorage.setItem(STORAGE_PATIENTS, JSON.stringify(list));
+        localStorage.removeItem(STORAGE_DRAFT);
+        showToast('Expediente ' + data.exp + ' de ' + data.name + ' creado. Abriendo ficha médica...', false);
+        setTimeout(function () {
+          window.location.href = '../ficha-medica/FichaHistoriaMedica.html?exp=' + encodeURIComponent(data.exp);
+        }, 1100);
       });
+
       document.getElementById('btn-draft-patient').addEventListener('click', function () {
-        toastText.textContent = 'Borrador de expediente CN-0452 guardado.';
-        toast.hidden = false;
+        var data = collectForm();
+        localStorage.setItem(STORAGE_DRAFT, JSON.stringify(data));
+        showToast('Borrador guardado en este navegador.', false);
       });
     })();
   </script>

@@ -182,16 +182,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xs">
-            <a href="#panel" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            <a href="../panel-seguimiento/PanelSeguimientoCitas.html" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
               Seguimiento
             </a>
-            <a href="#clientes" aria-current="page" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-lg" data-design-text-token="label-lg">
+            <a href="../directorio-clientes/DirectorioClientes.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-lg" data-design-text-token="label-lg">
               Clientes
             </a>
-            <a href="#consultas" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            <a href="../registro-consulta/RegistroNuevaConsulta.html" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
               Consultas
             </a>
-            <a href="#catalogo" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            <a href="../catalogo-terapeutico/CatalogoTerapeutico.html" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
               Catálogo
             </a>
           </nav>
@@ -208,7 +208,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </label>
 
           <!-- COMPONENT: button-with-icon -->
-          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="window.location.href=&#39;../registro-consulta/RegistroNuevaConsulta.html&#39;" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
             <span data-design-text-token="label-lg">Nueva consulta</span>
           </button>
@@ -222,7 +222,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Patient Profile Header Banner -->
       <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-wrap items-center justify-between gap-gutter-lg">
         <div class="flex items-center gap-gutter-md">
-          <a href="#clientes" aria-label="Volver a clientes" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <a href="../directorio-clientes/DirectorioClientes.html" aria-label="Volver a clientes" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
           </a>
           <div class="w-14 h-14 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center font-headline text-headline-md shrink-0" aria-hidden="true">
@@ -468,6 +468,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
+      var params = new URLSearchParams(window.location.search);
+      var exp = params.get('exp');
+      if (exp) {
+        try {
+          var patients = JSON.parse(localStorage.getItem('cannandia_patients') || '[]');
+          var p = patients.find(function (item) { return item.exp === exp; });
+          if (p) {
+            var h1 = document.querySelector('main h1');
+            if (h1) h1.textContent = p.name;
+            var meta = h1 ? h1.nextElementSibling : null;
+            if (meta) {
+              meta.textContent = p.exp + (p.age ? ' · ' + p.age + ' años' : '') + (p.weight ? ' · ' + p.weight + ' kg' : '') + (p.phone ? ' · ' + p.phone : '');
+            }
+          }
+          var consults = JSON.parse(localStorage.getItem('cannandia_consultations') || '[]').filter(function (c) {
+            return c.exp === exp;
+          });
+          var timeline = document.querySelector('.history-entry') ? document.querySelector('.history-entry').parentElement : null;
+          if (timeline && consults.length > 0) {
+            consults.slice().reverse().forEach(function (c) {
+              var art = document.createElement('article');
+              art.setAttribute('data-kind', 'consult');
+              art.className = 'history-entry rounded-md bg-light-surface-container-low border border-light-primary p-gutter-lg flex flex-col gap-gutter-sm';
+              art.innerHTML =
+                '<div class="flex flex-wrap items-center justify-between gap-gutter-sm">' +
+                '<div class="flex items-center gap-gutter-sm">' +
+                '<span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-md">Consulta registrada</span>' +
+                '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + (c.date || '30 Dic 2026') + '</span></div>' +
+                '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Dolor ' + (c.pain || '3') + '/10 · Sueño ' + (c.sleep || '7.0') + ' h</span></div>' +
+                '<p class="font-body text-body-md text-light-on-surface text-pretty">' + (c.notes || 'Consulta registrada sin observaciones adicionales.') + '</p>';
+              timeline.insertBefore(art, timeline.firstChild);
+            });
+          }
+        } catch (e) {}
+      }
+
       var filterChips = document.querySelectorAll('.history-filter-chip');
       var entries = document.querySelectorAll('.history-entry');
 
