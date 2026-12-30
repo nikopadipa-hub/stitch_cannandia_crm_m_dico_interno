@@ -174,7 +174,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
-          <a href="../directorio-clientes/DirectorioClientes.html" aria-label="Volver al directorio de clientes" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <a href="../directorio-clientes/DirectorioClientes.html" onclick="if(window.__cannandiaGo){event.preventDefault();window.__cannandiaGo(&#39;directorio-clientes&#39;,&#39;DirectorioClientes.html&#39;);}" aria-label="Volver al directorio de clientes" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
           </a>
           <div class="flex flex-col">
@@ -458,7 +458,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         localStorage.removeItem(STORAGE_DRAFT);
         showToast('Expediente ' + data.exp + ' de ' + data.name + ' creado. Abriendo ficha médica...', false);
         setTimeout(function () {
-          window.location.href = '../ficha-medica/FichaHistoriaMedica.html?exp=' + encodeURIComponent(data.exp);
+          window.__cannandiaGo('ficha-medica', 'FichaHistoriaMedica.html', 'exp=' + encodeURIComponent(data.exp));
         }, 1100);
       });
 
@@ -467,6 +467,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         localStorage.setItem(STORAGE_DRAFT, JSON.stringify(data));
         showToast('Borrador guardado en este navegador.', false);
       });
+
+      window.__cannandiaGo = function (folder, file, query) {
+        var q = query ? ('?' + query.replace(/^\?/, '')) : '';
+        var isHttp = window.location.protocol.indexOf('http') === 0;
+        var inScreens = window.location.pathname.indexOf('/screens/') !== -1;
+        var candidates = inScreens
+          ? ['../' + folder + '/' + file, './' + file, './' + folder + '/' + file]
+          : ['./screens/' + folder + '/' + file, './' + file, './' + folder + '/' + file, '../' + folder + '/' + file];
+        if (!isHttp) { window.location.href = candidates[0] + q; return; }
+        (function tryNext(i) {
+          if (i >= candidates.length) { window.location.href = candidates[0] + q; return; }
+          fetch(candidates[i], { method: 'HEAD' }).then(function (r) {
+            if (r.ok) window.location.href = candidates[i] + q; else tryNext(i + 1);
+          }).catch(function () { tryNext(i + 1); });
+        })(0);
+      };
     })();
   </script>
 

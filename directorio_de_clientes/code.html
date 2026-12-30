@@ -208,7 +208,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </label>
 
           <!-- COMPONENT: button-with-icon -->
-          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="window.location.href=&#39;../registro-consulta/RegistroNuevaConsulta.html&#39;" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="window.__cannandiaGo(&#39;registro-consulta&#39;,&#39;RegistroNuevaConsulta.html&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
             <span data-design-text-token="label-lg">Nueva consulta</span>
           </button>
@@ -230,7 +230,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex items-center gap-gutter-sm">
           <!-- COMPONENT: button-secondary -->
-          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="window.location.href=&#39;../registro-paciente/RegistroNuevoPaciente.html&#39;" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="window.__cannandiaGo(&#39;registro-paciente&#39;,&#39;RegistroNuevoPaciente.html&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
             <span data-design-text-token="label-lg">Registrar paciente</span>
           </button>
@@ -572,8 +572,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               var match = row ? row.textContent.match(/CN-\d+/) : null;
               exp = match ? match[0] : 'CN-0418';
             }
-            window.location.href = '../ficha-medica/FichaHistoriaMedica.html?exp=' + encodeURIComponent(exp);
+            window.__cannandiaGo('ficha-medica', 'FichaHistoriaMedica.html', 'exp=' + encodeURIComponent(exp));
           });
+        }
+      });
+
+      window.__cannandiaGo = function (folder, file, query) {
+        var q = query ? ('?' + query.replace(/^\?/, '')) : '';
+        var isHttp = window.location.protocol.indexOf('http') === 0;
+        var inScreens = window.location.pathname.indexOf('/screens/') !== -1;
+        var candidates = inScreens
+          ? ['../' + folder + '/' + file, './' + file, './' + folder + '/' + file]
+          : ['./screens/' + folder + '/' + file, './' + file, './' + folder + '/' + file, '../' + folder + '/' + file];
+        if (!isHttp) { window.location.href = candidates[0] + q; return; }
+        (function tryNext(i) {
+          if (i >= candidates.length) { window.location.href = candidates[0] + q; return; }
+          fetch(candidates[i], { method: 'HEAD' }).then(function (r) {
+            if (r.ok) window.location.href = candidates[i] + q; else tryNext(i + 1);
+          }).catch(function () { tryNext(i + 1); });
+        })(0);
+      };
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href^="../"]');
+        if (!a) return;
+        var parts = a.getAttribute('href').replace('../', '').split('?')[0].split('/');
+        if (parts.length === 2) {
+          e.preventDefault();
+          window.__cannandiaGo(parts[0], parts[1]);
         }
       });
 
